@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Didintle Motshubi — Production AI Systems &amp; Agent Infrastructure</title>
+<title>Didintle Motshubi: Production AI Systems &amp; Agent Infrastructure</title>
 <meta name="description" content="Technical founder building production AI systems, agent infrastructure and integrations. Shipped live ML in a context where failure has consequences.">
-<meta property="og:title" content="Didintle Motshubi — Production AI Systems">
+<meta property="og:title" content="Didintle Motshubi: Production AI Systems">
 <meta property="og:description" content="I build AI systems that survive contact with production.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://didintle.dev/">
+<meta property="og:image" content="https://didintle.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Didintle Motshubi — I build AI systems that survive contact with production.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://didintle.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0e11'/%3E%3Cpath d='M10 8h6a8 8 0 0 1 0 16h-6z' fill='none' stroke='%2300b86b' stroke-width='3.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -60,7 +68,7 @@
         <h1 style="font-family:Archivo,sans-serif;font-size:clamp(38px,5.2vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:0 0 32px;max-width:20ch;text-wrap:pretty">I build AI systems that survive contact with production.</h1>
         <div style="display:grid;gap:18px;max-width:62ch;font-family:Newsreader,serif;font-size:19px;line-height:1.6;color:#a0a5b1">
           <p style="margin:0">Most &ldquo;AI agent&rdquo; work is a demo that runs once on a happy path. I build the other thing: <strong style="color:#eceef2;font-weight:400">error handling, failure modes, observability, and honest behaviour when the model is wrong.</strong></p>
-          <p style="margin:0">I&rsquo;m the technical founder of GCMP Security, where I took a machine learning system from notebook to live and on-device &mdash; classifying emergency signals in seconds, in a context where being wrong has consequences.</p>
+          <p style="margin:0">I&rsquo;m the technical founder of GCMP Security, where I took a machine learning system from notebook to live and on-device, classifying emergency signals in seconds, in a context where being wrong has consequences.</p>
         </div>
         <div style="margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">
           <a href="#contact" style="padding:14px 24px;background:#00b86b;color:#07160e;font-weight:500">Start a conversation</a>
@@ -91,7 +99,7 @@
               <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">What I built</h4>
               <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
                 <li style="padding-left:20px;border-left:1px solid #22242b">Hold-to-send trigger on device, capturing audio and GPS</li>
-                <li style="padding-left:20px;border-left:1px solid #22242b">Upload path optimised for <strong style="color:#eceef2;font-weight:400">latency over completeness</strong> &mdash; partial signal fast beats complete signal late</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b">Upload path optimised for <strong style="color:#eceef2;font-weight:400">latency over completeness</strong>. Partial signal fast beats complete signal late</li>
                 <li style="padding-left:20px;border-left:1px solid #22242b">DistilBERT 7-class classifier containerised on Cloud Run, autoscaling from zero</li>
                 <li style="padding-left:20px;border-left:1px solid #22242b">Live dispatcher console rendering the classification alongside the raw signal, with human override</li>
               </ul>
@@ -99,7 +107,7 @@
               <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
                 <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">The model is a speed advantage, not an authority.</strong> Classification never silently determines routing. The dispatcher sees the reasoning and can override.</li>
                 <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">An &ldquo;unclear&rdquo; class is a feature.</strong> Forcing a confident answer on an ambiguous signal is worse than surfacing uncertainty. Most systems are graded on avoiding this. This one is designed around it.</li>
-                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">GPS accuracy gating.</strong> Early builds rendered every location fix, producing a marker that wandered when accuracy was poor and destroyed operator trust in the map. Fixed by rejecting low-confidence fixes rather than displaying them &mdash; a UI-looking bug that was actually a data-quality decision.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">GPS accuracy gating.</strong> Early builds rendered every location fix, producing a marker that wandered when accuracy was poor and destroyed operator trust in the map. Fixed by rejecting low-confidence fixes rather than displaying them. A UI-looking bug that was actually a data-quality decision.</li>
                 <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Serverless because load is spiky.</strong> Emergencies don&rsquo;t arrive on a schedule.</li>
               </ul>
               <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Verified end-to-end on physical devices in release builds, not simulator. 29 automated tests covering the flow. Running live.</p>
@@ -112,7 +120,7 @@
               <div>
                 <h3 style="font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 6px">Adversarial review of a safety-critical feature</h3>
                 <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;margin-bottom:16px">GCMP Security (Pty) Ltd &middot; Security</div>
-                <p style="margin:0;font-family:Newsreader,serif;font-size:18px;line-height:1.6;color:#c8ccd4;max-width:64ch">A discreet trigger tier &mdash; a way to send a duress signal without an observer noticing. The entire value is that it can&rsquo;t be detected, which makes every failure mode a safety failure rather than a UX failure.</p>
+                <p style="margin:0;font-family:Newsreader,serif;font-size:18px;line-height:1.6;color:#c8ccd4;max-width:64ch">A discreet trigger tier: a way to send a duress signal without an observer noticing. The entire value is that it can&rsquo;t be detected, which makes every failure mode a safety failure rather than a UX failure.</p>
               </div>
               <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#5f6472;text-align:right;padding-top:4px" class="sign">+</div>
             </div>
@@ -127,7 +135,7 @@
               <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">Response</h4>
               <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
                 <li style="padding-left:20px;border-left:1px solid #22242b">All three fixed, deployed, verified on physical devices in release builds</li>
-                <li style="padding-left:20px;border-left:1px solid #22242b">Credentials rotated; orphaned cloud resources audited and deleted &mdash; unused infrastructure is attack surface with no owner</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b">Credentials rotated; orphaned cloud resources audited and deleted. Unused infrastructure is attack surface with no owner</li>
                 <li style="padding-left:20px;border-left:1px solid #22242b">Findings tracked in a single source of truth from discovery through verified</li>
               </ul>
               <p style="margin:0 0 24px;font-family:Newsreader,serif;font-style:italic;font-size:20px;line-height:1.5;color:#eceef2;max-width:52ch">None of these were found by testing whether the feature worked. It worked. They were found by asking what an adversary could do with it.</p>
@@ -147,7 +155,7 @@
             </div>
             <div style="display:none;padding:28px 0 0 60px" id="d2" id="d2" id="d1" id="d0">
               <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">What I built</h4>
-              <p style="margin:0 0 28px;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#a0a5b1;max-width:64ch">Composable agent workflows over an LLM with tool access &mdash; each scoped to one recurring job, rather than one general-purpose assistant. Pulls live context from email and calendar, acts where it can, surfaces only what genuinely needs a human.</p>
+              <p style="margin:0 0 28px;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#a0a5b1;max-width:64ch">Composable agent workflows over an LLM with tool access, each scoped to one recurring job, rather than one general-purpose assistant. Pulls live context from email and calendar, acts where it can, surfaces only what genuinely needs a human.</p>
               <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">Decisions worth naming</h4>
               <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
                 <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Narrow agents over one general one.</strong> A general assistant is impressive in a demo and unreliable in use. Several narrow agents with explicit triggers are duller and work.</li>
@@ -155,7 +163,7 @@
                 <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Persistent memory, actively curated.</strong> Treated as something to maintain rather than accumulate. Stale context is worse than no context, because it&rsquo;s confidently wrong. Includes explicit correction entries where a recorded fact turned out to be false.</li>
                 <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Configured to disagree.</strong> It pushes back and flags when a proposed direction contradicts a written strategy document. An assistant that only agrees produces confident output and no information.</li>
               </ul>
-              <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Recovers roughly two hours a week &mdash; but the real gain is that work which used to get skipped now happens consistently.</p>
+              <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Recovers roughly two hours a week, but the real gain is that work which used to get skipped now happens consistently.</p>
             </div>
           </article>
 
@@ -199,7 +207,7 @@
             </div>
             <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:baseline;padding:22px 0;border-bottom:1px solid #1e2027">
               <div>
-                <div style="font-size:19px;font-weight:500;letter-spacing:-.01em;margin-bottom:5px">LLM feature audit &mdash; evals &amp; error handling</div>
+                <div style="font-size:19px;font-weight:500;letter-spacing:-.01em;margin-bottom:5px">LLM feature audit: evals &amp; error handling</div>
                 <div style="font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#8b909c;max-width:58ch">For teams who shipped an AI feature and have no idea whether it&rsquo;s working. Evaluation harness, failure analysis, monitoring.</div>
               </div>
               <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#00b86b;white-space:nowrap">$1,200</div>
@@ -228,7 +236,7 @@
           </div>
           <div style="margin-top:36px;padding-top:28px;border-top:1px solid #1e2027;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#8b909c">
             <p style="margin:0"><strong style="color:#eceef2;font-weight:400">I deploy into your infrastructure, not mine.</strong> I build the system; you hold the data. Where a project needs access to sensitive information, we scope it so it never leaves environments you control.</p>
-            <p style="margin:0">I take a small number of projects at a time. UTC+2 &mdash; a full working day overlap with European teams, year-round, no daylight saving shift.</p>
+            <p style="margin:0">I take a small number of projects at a time. UTC+2, a full working day overlap with European teams, year-round, no daylight saving shift.</p>
           </div>
         </div>
       </div>
