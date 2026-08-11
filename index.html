@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Didintle Motshubi — Production AI Systems & Agent Infrastructure</title>
+<meta name="description" content="Technical founder building production AI systems, agent infrastructure and integrations. Shipped live ML in a context where failure has consequences.">
+
+<meta property="og:title" content="Didintle Motshubi — Production AI Systems">
+<meta property="og:description" content="I build AI systems that survive contact with production.">
+<meta property="og:type" content="website">
+
+<style>
+  :root{
+    --bg:#0f0f1a;
+    --surface:#16162a;
+    --surface-2:#1c1c33;
+    --line:#282845;
+    --text:#e8e8f0;
+    --muted:#9a9ab8;
+    --accent:#00b86b;
+    --accent-dim:#00b86b22;
+    --max:760px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* nav */
+  nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(15,15,26,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  nav .name{font-weight:600;color:var(--text);font-size:15px}
+  nav .links{display:flex;gap:22px;font-size:14px}
+  nav .links a{color:var(--muted)}
+  nav .links a:hover{color:var(--accent);text-decoration:none}
+  @media(max-width:560px){nav .links a:nth-child(1){display:none}}
+
+  /* hero */
+  header{padding:84px 0 64px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-dim);
+    padding:5px 11px;border-radius:100px;margin-bottom:22px;
+  }
+  h1{font-size:clamp(30px,5.4vw,44px);line-height:1.15;letter-spacing:-.02em;font-weight:650;margin-bottom:22px}
+  .lede{font-size:18px;color:var(--muted);max-width:60ch}
+  .lede strong{color:var(--text);font-weight:600}
+  .lede + .lede{margin-top:16px}
+  .cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:11px 20px;border-radius:7px;font-size:15px;font-weight:550;
+    background:var(--accent);color:#08160f;
+  }
+  .btn:hover{text-decoration:none;opacity:.9}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* sections */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:34px}
+  h3{font-size:21px;line-height:1.3;letter-spacing:-.01em;font-weight:600;margin-bottom:6px}
+
+  /* case studies */
+  .case{
+    background:var(--surface);border:1px solid var(--line);border-radius:11px;
+    padding:28px;margin-bottom:18px;
+  }
+  .case .org{font-size:13px;color:var(--accent);margin-bottom:16px;font-weight:500}
+  .case p{color:var(--muted);margin-bottom:15px}
+  .case p.body{color:var(--text)}
+  .case h4{
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+    font-weight:600;margin:22px 0 11px;
+  }
+  .case ul{list-style:none;margin-bottom:15px}
+  .case li{color:var(--muted);padding-left:19px;position:relative;margin-bottom:11px}
+  .case li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .case li strong{color:var(--text);font-weight:600}
+  .result{
+    background:var(--surface-2);border-left:2px solid var(--accent);
+    padding:14px 17px;border-radius:0 7px 7px 0;margin-top:20px;
+  }
+  .result p{margin:0;color:var(--text);font-size:15px}
+  .pull{color:var(--text);font-style:italic;border-left:2px solid var(--line);padding-left:16px;margin:18px 0}
+
+  /* services */
+  .svc{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .svc:last-of-type{border-bottom:0}
+  .svc .n{font-weight:550}
+  .svc .d{font-size:14px;color:var(--muted);margin-top:3px}
+  .svc .p{color:var(--accent);font-weight:600;white-space:nowrap;font-size:15px}
+  .note{font-size:14px;color:var(--muted);margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+
+  /* stack */
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{
+    font-size:13px;color:var(--muted);background:var(--surface);
+    border:1px solid var(--line);padding:5px 12px;border-radius:100px;
+  }
+
+  /* contact */
+  .contact p{color:var(--muted);max-width:56ch;margin-bottom:26px}
+  .links-list{display:flex;flex-direction:column;gap:11px;font-size:16px}
+
+  footer{padding:34px 0;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="name">Didintle Motshubi</span>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Available for select projects</span>
+    <h1>I build AI systems that survive contact with production.</h1>
+    <p class="lede">Most &ldquo;AI agent&rdquo; work is a demo that runs once on a happy path. I build the other thing: <strong>error handling, failure modes, observability, and honest behaviour when the model is wrong.</strong></p>
+    <p class="lede">I&rsquo;m the technical founder of GCMP Security, where I took a machine learning system from notebook to live and on-device &mdash; classifying emergency signals in seconds, in a context where being wrong has consequences.</p>
+    <div class="cta">
+      <a class="btn" href="#contact">Start a conversation</a>
+      <a class="btn ghost" href="#work">See the work</a>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+
+    <article class="case">
+      <h3>Real-time ML classification, mobile to dispatcher</h3>
+      <div class="org">GCMP Security (Pty) Ltd &middot; Production</div>
+      <p class="body">A user presses a panic button and help has to be routed correctly, immediately. The hard part isn&rsquo;t the button. It&rsquo;s that the person pressing it often can&rsquo;t explain what&rsquo;s happening, so the system has to work it out and route it before anyone speaks to them.</p>
+
+      <h4>What I built</h4>
+      <ul>
+        <li>Hold-to-send trigger on device, capturing audio and GPS</li>
+        <li>Upload path optimised for <strong>latency over completeness</strong> &mdash; partial signal fast beats complete signal late</li>
+        <li>DistilBERT 7-class classifier containerised on Cloud Run, autoscaling from zero</li>
+        <li>Live dispatcher console rendering the classification alongside the raw signal, with human override</li>
+      </ul>
+
+      <h4>Decisions worth naming</h4>
+      <ul>
+        <li><strong>The model is a speed advantage, not an authority.</strong> Classification never silently determines routing. The dispatcher sees the reasoning and can override.</li>
+        <li><strong>An &ldquo;unclear&rdquo; class is a feature.</strong> Forcing a confident answer on an ambiguous signal is worse than surfacing uncertainty. Most systems are graded on avoiding this. This one is designed around it.</li>
+        <li><strong>GPS accuracy gating.</strong> Early builds rendered every location fix, producing a marker that wandered when accuracy was poor and destroyed operator trust in the map. Fixed by rejecting low-confidence fixes rather than displaying them &mdash; a UI-looking bug that was actually a data-quality decision.</li>
+        <li><strong>Serverless because load is spiky.</strong> Emergencies don&rsquo;t arrive on a schedule.</li>
+      </ul>
+
+      <div class="result"><p>Verified end-to-end on physical devices in release builds, not simulator. 29 automated tests covering the flow. Running live.</p></div>
+    </article>
+
+    <article class="case">
+      <h3>Adversarial review of a safety-critical feature</h3>
+      <div class="org">GCMP Security (Pty) Ltd &middot; Security</div>
+      <p class="body">A discreet trigger tier &mdash; a way to send a duress signal without an observer noticing. The entire value is that it can&rsquo;t be detected, which makes every failure mode a safety failure rather than a UX failure.</p>
+      <p>I&rsquo;d already built and shipped it. Before release I ran a deliberate adversarial pass, asking not &ldquo;does this work?&rdquo; but &ldquo;what does this let a hostile party do?&rdquo;</p>
+
+      <h4>Three issues, all of which passed functional testing</h4>
+      <ul>
+        <li><strong>Privilege spoofing on the alert path.</strong> A client could assert a priority it hadn&rsquo;t earned, jumping the response queue ahead of real emergencies. Functionally invisible.</li>
+        <li><strong>Notification token leak across sign-out.</strong> Push tokens weren&rsquo;t fully torn down, so under specific conditions a device could keep receiving alerts meant for a different account. A confidentiality breach dressed as a lifecycle bug.</li>
+        <li><strong>Silent failure on a critical control.</strong> A trigger surface that appeared functional but was dead under certain OS states. The worst class of bug in a safety product: the user believes they&rsquo;ve called for help and has no reason to think otherwise.</li>
+      </ul>
+
+      <h4>Response</h4>
+      <ul>
+        <li>All three fixed, deployed, verified on physical devices in release builds</li>
+        <li>Credentials rotated; orphaned cloud resources audited and deleted &mdash; unused infrastructure is attack surface with no owner</li>
+        <li>Findings tracked in a single source of truth from discovery through verified</li>
+      </ul>
+
+      <p class="pull">None of these were found by testing whether the feature worked. It worked. They were found by asking what an adversary could do with it.</p>
+
+      <div class="result"><p>Directly transferable to agent systems: what can a tool-enabled agent actually reach, what happens when the model is manipulated into calling something it shouldn&rsquo;t, and what&rsquo;s logged when it does.</p></div>
+    </article>
+
+    <article class="case">
+      <h3>Agent tooling for a solo technical founder</h3>
+      <div class="org">GCMP Security (Pty) Ltd &middot; LLM &amp; agent infrastructure</div>
+      <p class="body">Running a company as the only technical person means a long tail of recurring work with nobody to delegate it to: research, pipeline tracking, content, opportunity scanning, task triage. Individually small. Collectively the reason things get dropped.</p>
+
+      <h4>What I built</h4>
+      <p>Composable agent workflows over an LLM with tool access &mdash; each scoped to one recurring job, rather than one general-purpose assistant. Pulls live context from email and calendar, acts where it can, surfaces only what genuinely needs a human.</p>
+
+      <h4>Decisions worth naming</h4>
+      <ul>
+        <li><strong>Narrow agents over one general one.</strong> A general assistant is impressive in a demo and unreliable in use. Several narrow agents with explicit triggers are duller and work.</li>
+        <li><strong>Hard boundary on autonomous action.</strong> Nothing sends, posts or submits without approval. Drafting is automated; the send is not. In practice that&rsquo;s the difference between a tool you keep using and one you switch off after it does something embarrassing.</li>
+        <li><strong>Persistent memory, actively curated.</strong> Treated as something to maintain rather than accumulate. Stale context is worse than no context, because it&rsquo;s confidently wrong. Includes explicit correction entries where a recorded fact turned out to be false.</li>
+        <li><strong>Configured to disagree.</strong> It pushes back and flags when a proposed direction contradicts a written strategy document. An assistant that only agrees produces confident output and no information.</li>
+      </ul>
+
+      <div class="result"><p>Recovers roughly two hours a week &mdash; but the real gain is that work which used to get skipped now happens consistently.</p></div>
+    </article>
+
+    <article class="case">
+      <h3>Runtime migration on a live safety-critical backend</h3>
+      <div class="org">GCMP Security (Pty) Ltd &middot; Infrastructure</div>
+      <p class="body">A production serverless backend on a runtime approaching vendor end-of-life, with a hard cutoff date, on a system where downtime means an emergency alert isn&rsquo;t delivered.</p>
+
+      <h4>What I did</h4>
+      <p>Migrated two runtime major versions and one framework major version on a live system with real users. Deployed with no incident, then smoke-tested the critical path specifically.</p>
+
+      <h4>Decisions worth naming</h4>
+      <ul>
+        <li><strong>Done well ahead of the deadline, not against it.</strong> Migrating under time pressure on a safety-critical system is how you ship a regression.</li>
+        <li><strong>Verify the critical path, not the deploy.</strong> A green deploy tells you the code loaded. It doesn&rsquo;t tell you the one function that matters still works. Those are different claims.</li>
+        <li><strong>Boring is the goal.</strong> The correct outcome for infrastructure work is that nobody notices.</li>
+      </ul>
+
+      <div class="result"><p>Most engineering work isn&rsquo;t greenfield. It&rsquo;s someone&rsquo;s existing system that has to keep running while it changes.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>How I work with clients</h2>
+
+    <div class="svc">
+      <div><div class="n">AI system architecture review</div><div class="d">Written assessment of an existing or planned system: failure modes, cost, security surface, what to build and what not to.</div></div>
+      <div class="p">$750</div>
+    </div>
+    <div class="svc">
+      <div><div class="n">LLM feature audit &mdash; evals &amp; error handling</div><div class="d">For teams who shipped an AI feature and have no idea whether it&rsquo;s working. Evaluation harness, failure analysis, monitoring.</div></div>
+      <div class="p">$1,200</div>
+    </div>
+    <div class="svc">
+      <div><div class="n">MCP server / integration build</div><div class="d">Connect your systems to an LLM properly, with scoped permissions and real error handling.</div></div>
+      <div class="p">from $1,800</div>
+    </div>
+    <div class="svc">
+      <div><div class="n">Agent workflow build</div><div class="d">Production agent systems with observability, human checkpoints, and behaviour you can reason about.</div></div>
+      <div class="p">from $2,500</div>
+    </div>
+    <div class="svc">
+      <div><div class="n">Ongoing technical retainer</div><div class="d">Capped hours, for teams who need a senior pair of hands on AI infrastructure without a hire.</div></div>
+      <div class="p">from $1,800/mo</div>
+    </div>
+
+    <p class="note"><strong>I deploy into your infrastructure, not mine.</strong> I build the system; you hold the data. Where a project needs access to sensitive information, we scope it so it never leaves environments you control.</p>
+    <p class="note">I take a small number of projects at a time. UTC+2 &mdash; a full working day overlap with European teams, year-round, no daylight saving shift.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Stack</h2>
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">Machine learning</span>
+      <span class="tag">LLM &amp; agent systems</span>
+      <span class="tag">MCP</span>
+      <span class="tag">Google Cloud Platform</span>
+      <span class="tag">Cloud Run</span>
+      <span class="tag">Firebase</span>
+      <span class="tag">Flutter / Dart</span>
+      <span class="tag">Node.js</span>
+      <span class="tag">REST APIs</span>
+      <span class="tag">Application security</span>
+      <span class="tag">n8n</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>If you have an AI system that needs to work rather than demo, or one that already exists and you&rsquo;re not sure it does, send me the shape of the problem and I&rsquo;ll tell you honestly whether I&rsquo;m the right person for it.</p>
+    <div class="links-list">
+      <a href="mailto:tsotlhedidintle@gmail.com">tsotlhedidintle@gmail.com</a>
+      <a href="https://www.linkedin.com/in/didintle-motshubi-41944716a" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://gcmptec.github.io/web/" target="_blank" rel="noopener">GCMP Security</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Didintle Motshubi &middot; Gaborone, Botswana &middot; UTC+2
+  </div>
+</footer>
+
+</body>
+</html>
