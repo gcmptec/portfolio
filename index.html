@@ -3,306 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Didintle Motshubi — Production AI Systems & Agent Infrastructure</title>
+<title>Didintle Motshubi — Production AI Systems &amp; Agent Infrastructure</title>
 <meta name="description" content="Technical founder building production AI systems, agent infrastructure and integrations. Shipped live ML in a context where failure has consequences.">
-
 <meta property="og:title" content="Didintle Motshubi — Production AI Systems">
 <meta property="og:description" content="I build AI systems that survive contact with production.">
 <meta property="og:type" content="website">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0f0f1a;
-    --surface:#16162a;
-    --surface-2:#1c1c33;
-    --line:#282845;
-    --text:#e8e8f0;
-    --muted:#9a9ab8;
-    --accent:#00b86b;
-    --accent-dim:#00b86b22;
-    --max:760px;
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #0d0e11; color: #eceef2; -webkit-font-smoothing: antialiased; }
+  a { color: #00b86b; text-decoration: none; }
+  a:hover { color: #4ade9a; }
+  ::selection { background: #00b86b33; }
+</style>
+<style>
+  *{box-sizing:border-box}
+  nav a:hover,.contact a:hover{color:#eceef2}
+  a[href="#contact"]:hover{background:#0ad07a}
+  a[href="#work"]:hover{border-color:#00b86b;color:#00b86b}
+  #allbtn:hover{color:#00b86b}
+  article > div[onclick]:hover{opacity:.85}
+  @media(max-width:820px){
+    header,section > div{grid-template-columns:1fr !important;gap:20px !important}
+    div[id^="d"]{padding-left:0 !important}
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-
-  /* nav */
-  nav{
-    position:sticky;top:0;z-index:10;
-    background:rgba(15,15,26,.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-  nav .name{font-weight:600;color:var(--text);font-size:15px}
-  nav .links{display:flex;gap:22px;font-size:14px}
-  nav .links a{color:var(--muted)}
-  nav .links a:hover{color:var(--accent);text-decoration:none}
-  @media(max-width:560px){nav .links a:nth-child(1){display:none}}
-
-  /* hero */
-  header{padding:84px 0 64px;border-bottom:1px solid var(--line)}
-  .eyebrow{
-    display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--accent);background:var(--accent-dim);
-    padding:5px 11px;border-radius:100px;margin-bottom:22px;
-  }
-  h1{font-size:clamp(30px,5.4vw,44px);line-height:1.15;letter-spacing:-.02em;font-weight:650;margin-bottom:22px}
-  .lede{font-size:18px;color:var(--muted);max-width:60ch}
-  .lede strong{color:var(--text);font-weight:600}
-  .lede + .lede{margin-top:16px}
-  .cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
-  .btn{
-    display:inline-block;padding:11px 20px;border-radius:7px;font-size:15px;font-weight:550;
-    background:var(--accent);color:#08160f;
-  }
-  .btn:hover{text-decoration:none;opacity:.9}
-  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-
-  /* sections */
-  section{padding:64px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:34px}
-  h3{font-size:21px;line-height:1.3;letter-spacing:-.01em;font-weight:600;margin-bottom:6px}
-
-  /* case studies */
-  .case{
-    background:var(--surface);border:1px solid var(--line);border-radius:11px;
-    padding:28px;margin-bottom:18px;
-  }
-  .case .org{font-size:13px;color:var(--accent);margin-bottom:16px;font-weight:500}
-  .case p{color:var(--muted);margin-bottom:15px}
-  .case p.body{color:var(--text)}
-  .case h4{
-    font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-    font-weight:600;margin:22px 0 11px;
-  }
-  .case ul{list-style:none;margin-bottom:15px}
-  .case li{color:var(--muted);padding-left:19px;position:relative;margin-bottom:11px}
-  .case li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
-  .case li strong{color:var(--text);font-weight:600}
-  .result{
-    background:var(--surface-2);border-left:2px solid var(--accent);
-    padding:14px 17px;border-radius:0 7px 7px 0;margin-top:20px;
-  }
-  .result p{margin:0;color:var(--text);font-size:15px}
-  .pull{color:var(--text);font-style:italic;border-left:2px solid var(--line);padding-left:16px;margin:18px 0}
-
-  /* services */
-  .svc{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
-  .svc:last-of-type{border-bottom:0}
-  .svc .n{font-weight:550}
-  .svc .d{font-size:14px;color:var(--muted);margin-top:3px}
-  .svc .p{color:var(--accent);font-weight:600;white-space:nowrap;font-size:15px}
-  .note{font-size:14px;color:var(--muted);margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-
-  /* stack */
-  .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tag{
-    font-size:13px;color:var(--muted);background:var(--surface);
-    border:1px solid var(--line);padding:5px 12px;border-radius:100px;
-  }
-
-  /* contact */
-  .contact p{color:var(--muted);max-width:56ch;margin-bottom:26px}
-  .links-list{display:flex;flex-direction:column;gap:11px;font-size:16px}
-
-  footer{padding:34px 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
+<div style="background:#0d0e11;color:#eceef2;font-family:Archivo,sans-serif;min-height:100vh">
 
-<nav>
-  <div class="wrap">
-    <span class="name">Didintle Motshubi</span>
-    <div class="links">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
+  <div style="position:sticky;top:0;z-index:20;background:rgba(13,14,17,.88);backdrop-filter:blur(12px);border-bottom:1px solid #1e2027">
+    <div style="max-width:1160px;margin:0 auto;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <div style="display:flex;align-items:baseline;gap:12px">
+        <span style="font-size:15px;font-weight:600;letter-spacing:-.01em">Didintle Motshubi</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#00b86b;letter-spacing:.1em;text-transform:uppercase">Available</span>
+      </div>
+      <div style="display:flex;gap:28px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">
+        <a href="#work" style="color:#8b909c">Work</a>
+        <a href="#services" style="color:#8b909c">Services</a>
+        <a href="#contact" style="color:#8b909c">Contact</a>
+      </div>
     </div>
   </div>
-</nav>
 
-<header>
-  <div class="wrap">
-    <span class="eyebrow">Available for select projects</span>
-    <h1>I build AI systems that survive contact with production.</h1>
-    <p class="lede">Most &ldquo;AI agent&rdquo; work is a demo that runs once on a happy path. I build the other thing: <strong>error handling, failure modes, observability, and honest behaviour when the model is wrong.</strong></p>
-    <p class="lede">I&rsquo;m the technical founder of GCMP Security, where I took a machine learning system from notebook to live and on-device &mdash; classifying emergency signals in seconds, in a context where being wrong has consequences.</p>
-    <div class="cta">
-      <a class="btn" href="#contact">Start a conversation</a>
-      <a class="btn ghost" href="#work">See the work</a>
-    </div>
+  <div style="max-width:1160px;margin:0 auto;padding:0 40px">
+
+    <header style="padding:120px 0 96px;display:grid;grid-template-columns:180px 1fr;gap:48px;align-items:start;border-bottom:1px solid #1e2027">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5f6472;padding-top:10px;line-height:2">
+        <div>Gaborone</div>
+        <div>UTC+2</div>
+        <div style="color:#00b86b;margin-top:14px">Select projects</div>
+      </div>
+      <div>
+        <h1 style="font-family:Archivo,sans-serif;font-size:clamp(38px,5.2vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:0 0 32px;max-width:20ch;text-wrap:pretty">I build AI systems that survive contact with production.</h1>
+        <div style="display:grid;gap:18px;max-width:62ch;font-family:Newsreader,serif;font-size:19px;line-height:1.6;color:#a0a5b1">
+          <p style="margin:0">Most &ldquo;AI agent&rdquo; work is a demo that runs once on a happy path. I build the other thing: <strong style="color:#eceef2;font-weight:400">error handling, failure modes, observability, and honest behaviour when the model is wrong.</strong></p>
+          <p style="margin:0">I&rsquo;m the technical founder of GCMP Security, where I took a machine learning system from notebook to live and on-device &mdash; classifying emergency signals in seconds, in a context where being wrong has consequences.</p>
+        </div>
+        <div style="margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">
+          <a href="#contact" style="padding:14px 24px;background:#00b86b;color:#07160e;font-weight:500">Start a conversation</a>
+          <a href="#work" style="padding:14px 24px;border:1px solid #2a2d36;color:#eceef2">See the work</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="work" style="padding:96px 0 0">
+      <div style="display:grid;grid-template-columns:180px 1fr;gap:48px;align-items:start">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5f6472;padding-top:6px">Selected work</div>
+        <div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+            <button onclick="togAll()" id="allbtn" style="background:none;border:0;padding:6px 0;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472">Expand all</button>
+          </div>
+
+          <article style="border-top:1px solid #1e2027;padding:32px 0">
+            <div onclick="tog(0)" style="cursor:pointer;display:grid;grid-template-columns:40px 1fr 24px;gap:20px;align-items:start">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#00b86b;padding-top:6px">01</div>
+              <div>
+                <h3 style="font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 6px">Real-time ML classification, mobile to dispatcher</h3>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;margin-bottom:16px">GCMP Security (Pty) Ltd &middot; Production</div>
+                <p style="margin:0;font-family:Newsreader,serif;font-size:18px;line-height:1.6;color:#c8ccd4;max-width:64ch">A user presses a panic button and help has to be routed correctly, immediately. The hard part isn&rsquo;t the button. It&rsquo;s that the person pressing it often can&rsquo;t explain what&rsquo;s happening, so the system has to work it out and route it before anyone speaks to them.</p>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#5f6472;text-align:right;padding-top:4px" class="sign">&minus;</div>
+            </div>
+            <div style="display:block;padding:28px 0 0 60px" id="d0" id="d2" id="d1" id="d0">
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">What I built</h4>
+              <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
+                <li style="padding-left:20px;border-left:1px solid #22242b">Hold-to-send trigger on device, capturing audio and GPS</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b">Upload path optimised for <strong style="color:#eceef2;font-weight:400">latency over completeness</strong> &mdash; partial signal fast beats complete signal late</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b">DistilBERT 7-class classifier containerised on Cloud Run, autoscaling from zero</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b">Live dispatcher console rendering the classification alongside the raw signal, with human override</li>
+              </ul>
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">Decisions worth naming</h4>
+              <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">The model is a speed advantage, not an authority.</strong> Classification never silently determines routing. The dispatcher sees the reasoning and can override.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">An &ldquo;unclear&rdquo; class is a feature.</strong> Forcing a confident answer on an ambiguous signal is worse than surfacing uncertainty. Most systems are graded on avoiding this. This one is designed around it.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">GPS accuracy gating.</strong> Early builds rendered every location fix, producing a marker that wandered when accuracy was poor and destroyed operator trust in the map. Fixed by rejecting low-confidence fixes rather than displaying them &mdash; a UI-looking bug that was actually a data-quality decision.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Serverless because load is spiky.</strong> Emergencies don&rsquo;t arrive on a schedule.</li>
+              </ul>
+              <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Verified end-to-end on physical devices in release builds, not simulator. 29 automated tests covering the flow. Running live.</p>
+            </div>
+          </article>
+
+          <article style="border-top:1px solid #1e2027;padding:32px 0">
+            <div onclick="tog(1)" style="cursor:pointer;display:grid;grid-template-columns:40px 1fr 24px;gap:20px;align-items:start">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#00b86b;padding-top:6px">02</div>
+              <div>
+                <h3 style="font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 6px">Adversarial review of a safety-critical feature</h3>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;margin-bottom:16px">GCMP Security (Pty) Ltd &middot; Security</div>
+                <p style="margin:0;font-family:Newsreader,serif;font-size:18px;line-height:1.6;color:#c8ccd4;max-width:64ch">A discreet trigger tier &mdash; a way to send a duress signal without an observer noticing. The entire value is that it can&rsquo;t be detected, which makes every failure mode a safety failure rather than a UX failure.</p>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#5f6472;text-align:right;padding-top:4px" class="sign">+</div>
+            </div>
+            <div style="display:none;padding:28px 0 0 60px" id="d1" id="d2" id="d1" id="d0">
+              <p style="margin:0 0 28px;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#a0a5b1;max-width:64ch">I&rsquo;d already built and shipped it. Before release I ran a deliberate adversarial pass, asking not &ldquo;does this work?&rdquo; but &ldquo;what does this let a hostile party do?&rdquo;</p>
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">Three issues, all of which passed functional testing</h4>
+              <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Privilege spoofing on the alert path.</strong> A client could assert a priority it hadn&rsquo;t earned, jumping the response queue ahead of real emergencies. Functionally invisible.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Notification token leak across sign-out.</strong> Push tokens weren&rsquo;t fully torn down, so under specific conditions a device could keep receiving alerts meant for a different account. A confidentiality breach dressed as a lifecycle bug.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Silent failure on a critical control.</strong> A trigger surface that appeared functional but was dead under certain OS states. The worst class of bug in a safety product: the user believes they&rsquo;ve called for help and has no reason to think otherwise.</li>
+              </ul>
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">Response</h4>
+              <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
+                <li style="padding-left:20px;border-left:1px solid #22242b">All three fixed, deployed, verified on physical devices in release builds</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b">Credentials rotated; orphaned cloud resources audited and deleted &mdash; unused infrastructure is attack surface with no owner</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b">Findings tracked in a single source of truth from discovery through verified</li>
+              </ul>
+              <p style="margin:0 0 24px;font-family:Newsreader,serif;font-style:italic;font-size:20px;line-height:1.5;color:#eceef2;max-width:52ch">None of these were found by testing whether the feature worked. It worked. They were found by asking what an adversary could do with it.</p>
+              <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Directly transferable to agent systems: what can a tool-enabled agent actually reach, what happens when the model is manipulated into calling something it shouldn&rsquo;t, and what&rsquo;s logged when it does.</p>
+            </div>
+          </article>
+
+          <article style="border-top:1px solid #1e2027;padding:32px 0">
+            <div onclick="tog(2)" style="cursor:pointer;display:grid;grid-template-columns:40px 1fr 24px;gap:20px;align-items:start">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#00b86b;padding-top:6px">03</div>
+              <div>
+                <h3 style="font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 6px">Agent tooling for a solo technical founder</h3>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;margin-bottom:16px">GCMP Security (Pty) Ltd &middot; LLM &amp; agent infrastructure</div>
+                <p style="margin:0;font-family:Newsreader,serif;font-size:18px;line-height:1.6;color:#c8ccd4;max-width:64ch">Running a company as the only technical person means a long tail of recurring work with nobody to delegate it to: research, pipeline tracking, content, opportunity scanning, task triage. Individually small. Collectively the reason things get dropped.</p>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#5f6472;text-align:right;padding-top:4px" class="sign">+</div>
+            </div>
+            <div style="display:none;padding:28px 0 0 60px" id="d2" id="d2" id="d1" id="d0">
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">What I built</h4>
+              <p style="margin:0 0 28px;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#a0a5b1;max-width:64ch">Composable agent workflows over an LLM with tool access &mdash; each scoped to one recurring job, rather than one general-purpose assistant. Pulls live context from email and calendar, acts where it can, surfaces only what genuinely needs a human.</p>
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">Decisions worth naming</h4>
+              <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Narrow agents over one general one.</strong> A general assistant is impressive in a demo and unreliable in use. Several narrow agents with explicit triggers are duller and work.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Hard boundary on autonomous action.</strong> Nothing sends, posts or submits without approval. Drafting is automated; the send is not. In practice that&rsquo;s the difference between a tool you keep using and one you switch off after it does something embarrassing.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Persistent memory, actively curated.</strong> Treated as something to maintain rather than accumulate. Stale context is worse than no context, because it&rsquo;s confidently wrong. Includes explicit correction entries where a recorded fact turned out to be false.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Configured to disagree.</strong> It pushes back and flags when a proposed direction contradicts a written strategy document. An assistant that only agrees produces confident output and no information.</li>
+              </ul>
+              <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Recovers roughly two hours a week &mdash; but the real gain is that work which used to get skipped now happens consistently.</p>
+            </div>
+          </article>
+
+          <article style="border-top:1px solid #1e2027;border-bottom:1px solid #1e2027;padding:32px 0">
+            <div onclick="tog(3)" style="cursor:pointer;display:grid;grid-template-columns:40px 1fr 24px;gap:20px;align-items:start">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#00b86b;padding-top:6px">04</div>
+              <div>
+                <h3 style="font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 6px">Runtime migration on a live safety-critical backend</h3>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;margin-bottom:16px">GCMP Security (Pty) Ltd &middot; Infrastructure</div>
+                <p style="margin:0;font-family:Newsreader,serif;font-size:18px;line-height:1.6;color:#c8ccd4;max-width:64ch">A production serverless backend on a runtime approaching vendor end-of-life, with a hard cutoff date, on a system where downtime means an emergency alert isn&rsquo;t delivered.</p>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#5f6472;text-align:right;padding-top:4px" class="sign">+</div>
+            </div>
+            <div style="display:none;padding:28px 0 0 60px" id="d3" id="d2" id="d1" id="d0">
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">What I did</h4>
+              <p style="margin:0 0 28px;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#a0a5b1;max-width:64ch">Migrated two runtime major versions and one framework major version on a live system with real users. Deployed with no incident, then smoke-tested the critical path specifically.</p>
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">Decisions worth naming</h4>
+              <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Done well ahead of the deadline, not against it.</strong> Migrating under time pressure on a safety-critical system is how you ship a regression.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Verify the critical path, not the deploy.</strong> A green deploy tells you the code loaded. It doesn&rsquo;t tell you the one function that matters still works. Those are different claims.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Boring is the goal.</strong> The correct outcome for infrastructure work is that nobody notices.</li>
+              </ul>
+              <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Most engineering work isn&rsquo;t greenfield. It&rsquo;s someone&rsquo;s existing system that has to keep running while it changes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="padding:96px 0;border-bottom:1px solid #1e2027">
+      <div style="display:grid;grid-template-columns:180px 1fr;gap:48px;align-items:start">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5f6472;padding-top:6px">How I work with clients</div>
+        <div>
+          <div style="display:grid">
+            <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:baseline;padding:22px 0;border-bottom:1px solid #1e2027">
+              <div>
+                <div style="font-size:19px;font-weight:500;letter-spacing:-.01em;margin-bottom:5px">AI system architecture review</div>
+                <div style="font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#8b909c;max-width:58ch">Written assessment of an existing or planned system: failure modes, cost, security surface, what to build and what not to.</div>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#00b86b;white-space:nowrap">$750</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:baseline;padding:22px 0;border-bottom:1px solid #1e2027">
+              <div>
+                <div style="font-size:19px;font-weight:500;letter-spacing:-.01em;margin-bottom:5px">LLM feature audit &mdash; evals &amp; error handling</div>
+                <div style="font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#8b909c;max-width:58ch">For teams who shipped an AI feature and have no idea whether it&rsquo;s working. Evaluation harness, failure analysis, monitoring.</div>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#00b86b;white-space:nowrap">$1,200</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:baseline;padding:22px 0;border-bottom:1px solid #1e2027">
+              <div>
+                <div style="font-size:19px;font-weight:500;letter-spacing:-.01em;margin-bottom:5px">MCP server / integration build</div>
+                <div style="font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#8b909c;max-width:58ch">Connect your systems to an LLM properly, with scoped permissions and real error handling.</div>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#00b86b;white-space:nowrap">from $1,800</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:baseline;padding:22px 0;border-bottom:1px solid #1e2027">
+              <div>
+                <div style="font-size:19px;font-weight:500;letter-spacing:-.01em;margin-bottom:5px">Agent workflow build</div>
+                <div style="font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#8b909c;max-width:58ch">Production agent systems with observability, human checkpoints, and behaviour you can reason about.</div>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#00b86b;white-space:nowrap">from $2,500</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:baseline;padding:22px 0">
+              <div>
+                <div style="font-size:19px;font-weight:500;letter-spacing:-.01em;margin-bottom:5px">Ongoing technical retainer</div>
+                <div style="font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#8b909c;max-width:58ch">Capped hours, for teams who need a senior pair of hands on AI infrastructure without a hire.</div>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#00b86b;white-space:nowrap">from $1,800/mo</div>
+            </div>
+          </div>
+          <div style="margin-top:36px;padding-top:28px;border-top:1px solid #1e2027;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#8b909c">
+            <p style="margin:0"><strong style="color:#eceef2;font-weight:400">I deploy into your infrastructure, not mine.</strong> I build the system; you hold the data. Where a project needs access to sensitive information, we scope it so it never leaves environments you control.</p>
+            <p style="margin:0">I take a small number of projects at a time. UTC+2 &mdash; a full working day overlap with European teams, year-round, no daylight saving shift.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:80px 0;border-bottom:1px solid #1e2027">
+      <div style="display:grid;grid-template-columns:180px 1fr;gap:48px;align-items:start">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5f6472;padding-top:4px">Stack</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 28px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#8b909c">
+          <span>Python</span>
+          <span>Machine learning</span>
+          <span>LLM &amp; agent systems</span>
+          <span>MCP</span>
+          <span>Google Cloud Platform</span>
+          <span>Cloud Run</span>
+          <span>Firebase</span>
+          <span>Flutter / Dart</span>
+          <span>Node.js</span>
+          <span>REST APIs</span>
+          <span>Application security</span>
+          <span>n8n</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="padding:96px 0 80px">
+      <div style="display:grid;grid-template-columns:180px 1fr;gap:48px;align-items:start">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5f6472;padding-top:8px">Contact</div>
+        <div>
+          <p style="margin:0 0 36px;font-family:Newsreader,serif;font-size:22px;line-height:1.5;color:#c8ccd4;max-width:52ch;text-wrap:pretty">If you have an AI system that needs to work rather than demo, or one that already exists and you&rsquo;re not sure it does, send me the shape of the problem and I&rsquo;ll tell you honestly whether I&rsquo;m the right person for it.</p>
+          <div style="display:grid;gap:0;max-width:520px;font-family:'IBM Plex Mono',monospace;font-size:14px">
+            <a href="mailto:tsotlhedidintle@gmail.com" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-top:1px solid #1e2027;color:#eceef2"><span>tsotlhedidintle@gmail.com</span><span style="color:#5f6472">Email</span></a>
+            <a href="https://www.linkedin.com/in/didintle-motshubi-41944716a" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-top:1px solid #1e2027;color:#eceef2"><span>didintle-motshubi</span><span style="color:#5f6472">LinkedIn</span></a>
+            <a href="https://gcmptec.github.io/web/" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-top:1px solid #1e2027;border-bottom:1px solid #1e2027;color:#eceef2"><span>GCMP Security</span><span style="color:#5f6472">Company</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="padding:32px 0 56px;border-top:1px solid #1e2027;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <span>Didintle Motshubi</span>
+      <span>Gaborone, Botswana &middot; UTC+2</span>
+    </footer>
+
   </div>
-</header>
-
-<section id="work">
-  <div class="wrap">
-    <h2>Selected work</h2>
-
-    <article class="case">
-      <h3>Real-time ML classification, mobile to dispatcher</h3>
-      <div class="org">GCMP Security (Pty) Ltd &middot; Production</div>
-      <p class="body">A user presses a panic button and help has to be routed correctly, immediately. The hard part isn&rsquo;t the button. It&rsquo;s that the person pressing it often can&rsquo;t explain what&rsquo;s happening, so the system has to work it out and route it before anyone speaks to them.</p>
-
-      <h4>What I built</h4>
-      <ul>
-        <li>Hold-to-send trigger on device, capturing audio and GPS</li>
-        <li>Upload path optimised for <strong>latency over completeness</strong> &mdash; partial signal fast beats complete signal late</li>
-        <li>DistilBERT 7-class classifier containerised on Cloud Run, autoscaling from zero</li>
-        <li>Live dispatcher console rendering the classification alongside the raw signal, with human override</li>
-      </ul>
-
-      <h4>Decisions worth naming</h4>
-      <ul>
-        <li><strong>The model is a speed advantage, not an authority.</strong> Classification never silently determines routing. The dispatcher sees the reasoning and can override.</li>
-        <li><strong>An &ldquo;unclear&rdquo; class is a feature.</strong> Forcing a confident answer on an ambiguous signal is worse than surfacing uncertainty. Most systems are graded on avoiding this. This one is designed around it.</li>
-        <li><strong>GPS accuracy gating.</strong> Early builds rendered every location fix, producing a marker that wandered when accuracy was poor and destroyed operator trust in the map. Fixed by rejecting low-confidence fixes rather than displaying them &mdash; a UI-looking bug that was actually a data-quality decision.</li>
-        <li><strong>Serverless because load is spiky.</strong> Emergencies don&rsquo;t arrive on a schedule.</li>
-      </ul>
-
-      <div class="result"><p>Verified end-to-end on physical devices in release builds, not simulator. 29 automated tests covering the flow. Running live.</p></div>
-    </article>
-
-    <article class="case">
-      <h3>Adversarial review of a safety-critical feature</h3>
-      <div class="org">GCMP Security (Pty) Ltd &middot; Security</div>
-      <p class="body">A discreet trigger tier &mdash; a way to send a duress signal without an observer noticing. The entire value is that it can&rsquo;t be detected, which makes every failure mode a safety failure rather than a UX failure.</p>
-      <p>I&rsquo;d already built and shipped it. Before release I ran a deliberate adversarial pass, asking not &ldquo;does this work?&rdquo; but &ldquo;what does this let a hostile party do?&rdquo;</p>
-
-      <h4>Three issues, all of which passed functional testing</h4>
-      <ul>
-        <li><strong>Privilege spoofing on the alert path.</strong> A client could assert a priority it hadn&rsquo;t earned, jumping the response queue ahead of real emergencies. Functionally invisible.</li>
-        <li><strong>Notification token leak across sign-out.</strong> Push tokens weren&rsquo;t fully torn down, so under specific conditions a device could keep receiving alerts meant for a different account. A confidentiality breach dressed as a lifecycle bug.</li>
-        <li><strong>Silent failure on a critical control.</strong> A trigger surface that appeared functional but was dead under certain OS states. The worst class of bug in a safety product: the user believes they&rsquo;ve called for help and has no reason to think otherwise.</li>
-      </ul>
-
-      <h4>Response</h4>
-      <ul>
-        <li>All three fixed, deployed, verified on physical devices in release builds</li>
-        <li>Credentials rotated; orphaned cloud resources audited and deleted &mdash; unused infrastructure is attack surface with no owner</li>
-        <li>Findings tracked in a single source of truth from discovery through verified</li>
-      </ul>
-
-      <p class="pull">None of these were found by testing whether the feature worked. It worked. They were found by asking what an adversary could do with it.</p>
-
-      <div class="result"><p>Directly transferable to agent systems: what can a tool-enabled agent actually reach, what happens when the model is manipulated into calling something it shouldn&rsquo;t, and what&rsquo;s logged when it does.</p></div>
-    </article>
-
-    <article class="case">
-      <h3>Agent tooling for a solo technical founder</h3>
-      <div class="org">GCMP Security (Pty) Ltd &middot; LLM &amp; agent infrastructure</div>
-      <p class="body">Running a company as the only technical person means a long tail of recurring work with nobody to delegate it to: research, pipeline tracking, content, opportunity scanning, task triage. Individually small. Collectively the reason things get dropped.</p>
-
-      <h4>What I built</h4>
-      <p>Composable agent workflows over an LLM with tool access &mdash; each scoped to one recurring job, rather than one general-purpose assistant. Pulls live context from email and calendar, acts where it can, surfaces only what genuinely needs a human.</p>
-
-      <h4>Decisions worth naming</h4>
-      <ul>
-        <li><strong>Narrow agents over one general one.</strong> A general assistant is impressive in a demo and unreliable in use. Several narrow agents with explicit triggers are duller and work.</li>
-        <li><strong>Hard boundary on autonomous action.</strong> Nothing sends, posts or submits without approval. Drafting is automated; the send is not. In practice that&rsquo;s the difference between a tool you keep using and one you switch off after it does something embarrassing.</li>
-        <li><strong>Persistent memory, actively curated.</strong> Treated as something to maintain rather than accumulate. Stale context is worse than no context, because it&rsquo;s confidently wrong. Includes explicit correction entries where a recorded fact turned out to be false.</li>
-        <li><strong>Configured to disagree.</strong> It pushes back and flags when a proposed direction contradicts a written strategy document. An assistant that only agrees produces confident output and no information.</li>
-      </ul>
-
-      <div class="result"><p>Recovers roughly two hours a week &mdash; but the real gain is that work which used to get skipped now happens consistently.</p></div>
-    </article>
-
-    <article class="case">
-      <h3>Runtime migration on a live safety-critical backend</h3>
-      <div class="org">GCMP Security (Pty) Ltd &middot; Infrastructure</div>
-      <p class="body">A production serverless backend on a runtime approaching vendor end-of-life, with a hard cutoff date, on a system where downtime means an emergency alert isn&rsquo;t delivered.</p>
-
-      <h4>What I did</h4>
-      <p>Migrated two runtime major versions and one framework major version on a live system with real users. Deployed with no incident, then smoke-tested the critical path specifically.</p>
-
-      <h4>Decisions worth naming</h4>
-      <ul>
-        <li><strong>Done well ahead of the deadline, not against it.</strong> Migrating under time pressure on a safety-critical system is how you ship a regression.</li>
-        <li><strong>Verify the critical path, not the deploy.</strong> A green deploy tells you the code loaded. It doesn&rsquo;t tell you the one function that matters still works. Those are different claims.</li>
-        <li><strong>Boring is the goal.</strong> The correct outcome for infrastructure work is that nobody notices.</li>
-      </ul>
-
-      <div class="result"><p>Most engineering work isn&rsquo;t greenfield. It&rsquo;s someone&rsquo;s existing system that has to keep running while it changes.</p></div>
-    </article>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <h2>How I work with clients</h2>
-
-    <div class="svc">
-      <div><div class="n">AI system architecture review</div><div class="d">Written assessment of an existing or planned system: failure modes, cost, security surface, what to build and what not to.</div></div>
-      <div class="p">$750</div>
-    </div>
-    <div class="svc">
-      <div><div class="n">LLM feature audit &mdash; evals &amp; error handling</div><div class="d">For teams who shipped an AI feature and have no idea whether it&rsquo;s working. Evaluation harness, failure analysis, monitoring.</div></div>
-      <div class="p">$1,200</div>
-    </div>
-    <div class="svc">
-      <div><div class="n">MCP server / integration build</div><div class="d">Connect your systems to an LLM properly, with scoped permissions and real error handling.</div></div>
-      <div class="p">from $1,800</div>
-    </div>
-    <div class="svc">
-      <div><div class="n">Agent workflow build</div><div class="d">Production agent systems with observability, human checkpoints, and behaviour you can reason about.</div></div>
-      <div class="p">from $2,500</div>
-    </div>
-    <div class="svc">
-      <div><div class="n">Ongoing technical retainer</div><div class="d">Capped hours, for teams who need a senior pair of hands on AI infrastructure without a hire.</div></div>
-      <div class="p">from $1,800/mo</div>
-    </div>
-
-    <p class="note"><strong>I deploy into your infrastructure, not mine.</strong> I build the system; you hold the data. Where a project needs access to sensitive information, we scope it so it never leaves environments you control.</p>
-    <p class="note">I take a small number of projects at a time. UTC+2 &mdash; a full working day overlap with European teams, year-round, no daylight saving shift.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Stack</h2>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">Machine learning</span>
-      <span class="tag">LLM &amp; agent systems</span>
-      <span class="tag">MCP</span>
-      <span class="tag">Google Cloud Platform</span>
-      <span class="tag">Cloud Run</span>
-      <span class="tag">Firebase</span>
-      <span class="tag">Flutter / Dart</span>
-      <span class="tag">Node.js</span>
-      <span class="tag">REST APIs</span>
-      <span class="tag">Application security</span>
-      <span class="tag">n8n</span>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <h2>Contact</h2>
-    <p>If you have an AI system that needs to work rather than demo, or one that already exists and you&rsquo;re not sure it does, send me the shape of the problem and I&rsquo;ll tell you honestly whether I&rsquo;m the right person for it.</p>
-    <div class="links-list">
-      <a href="mailto:tsotlhedidintle@gmail.com">tsotlhedidintle@gmail.com</a>
-      <a href="https://www.linkedin.com/in/didintle-motshubi-41944716a" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://gcmptec.github.io/web/" target="_blank" rel="noopener">GCMP Security</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    Didintle Motshubi &middot; Gaborone, Botswana &middot; UTC+2
-  </div>
-</footer>
-
+</div>
+<script>
+  var open=[true,false,false,false];
+  function paint(){
+    for(var i=0;i<4;i++){
+      document.getElementById('d'+i).style.display=open[i]?'block':'none';
+      document.querySelectorAll('.sign')[i].innerHTML=open[i]?'&minus;':'+';
+    }
+    document.getElementById('allbtn').textContent=open.every(Boolean)?'Collapse all':'Expand all';
+  }
+  function tog(i){open[i]=!open[i];paint();}
+  function togAll(){var v=!open.every(Boolean);open=[v,v,v,v];paint();}
+  paint();
+</script>
 </body>
 </html>
