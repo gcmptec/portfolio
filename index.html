@@ -167,7 +167,7 @@
             </div>
           </article>
 
-          <article style="border-top:1px solid #1e2027;border-bottom:1px solid #1e2027;padding:32px 0">
+          <article style="border-top:1px solid #1e2027;padding:32px 0">
             <div onclick="tog(3)" style="cursor:pointer;display:grid;grid-template-columns:40px 1fr 24px;gap:20px;align-items:start">
               <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#00b86b;padding-top:6px">04</div>
               <div>
@@ -187,6 +187,32 @@
                 <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Boring is the goal.</strong> The correct outcome for infrastructure work is that nobody notices.</li>
               </ul>
               <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Most engineering work isn&rsquo;t greenfield. It&rsquo;s someone&rsquo;s existing system that has to keep running while it changes.</p>
+            </div>
+          </article>
+
+          <article style="border-top:1px solid #1e2027;border-bottom:1px solid #1e2027;padding:32px 0">
+            <div onclick="tog(4)" style="cursor:pointer;display:grid;grid-template-columns:40px 1fr 24px;gap:20px;align-items:start">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#00b86b;padding-top:6px">05</div>
+              <div>
+                <h3 style="font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 6px">Telling real drift from model noise</h3>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;margin-bottom:16px">Open source &middot; <a href="https://github.com/didintledev/driftcheck" target="_blank" rel="noopener" style="color:#5f6472;border-bottom:1px solid #2a2d36">didintledev/driftcheck</a></div>
+                <p style="margin:0;font-family:Newsreader,serif;font-size:18px;line-height:1.6;color:#c8ccd4;max-width:64ch">Ask a model the same question twice and you get two different answers. A growing category of tools tracks how LLMs mention brands, and reports the difference as a change. Most of the time it is variance. Before you can say a position dropped, you have to know how much it moves when nothing has changed.</p>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#5f6472;text-align:right;padding-top:4px" class="sign">+</div>
+            </div>
+            <div style="display:none;padding:28px 0 0 60px" id="d4">
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">What I built</h4>
+              <p style="margin:0 0 28px;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#a0a5b1;max-width:64ch">A CLI that samples one prompt N times, extracts brand mentions and rank positions deterministically, and computes the noise floor: the smallest change a two-sample test can distinguish at 95% confidence. Then it compares two batches and returns one of three verdicts. Signal, noise, or underpowered. The third one is the interesting one, and most tools don&rsquo;t have it.</p>
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">Decisions worth naming</h4>
+              <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Extraction is deterministic string matching, never an LLM.</strong> The most important decision in the tool. If a model extracted the mentions, extraction variance would fold into the measurement and you would be measuring two noise sources while reporting one.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Absent brands are not rank zero.</strong> Absence and being mentioned last are different events. Mention rate is computed over all runs; mean rank only over runs where the brand appeared. Averaging a missing value into a rank corrupts the mean silently, which is the worst way for it to happen.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">There may be no determinism knob at all.</strong> Current frontier models reject a temperature parameter outright and offer no seed. So the variance is not a misconfiguration you can fix. It is a property of the measurement, and the only honest response is to quantify it and report against it.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">The model is pinned, not an alias.</strong> A version string that moves under you makes two batches a week apart incomparable, which is the exact error the tool exists to detect. Truncation is a hard failure for the same reason: a cut-off response drops whichever brands came last, and reads as a mention-rate drop that never happened.</li>
+              </ul>
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">What the data showed</h4>
+              <p style="margin:0 0 28px;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#a0a5b1;max-width:64ch">Two batches of 30 runs, same prompt, two minutes apart: ten verdicts, ten noise. Correct, and unremarkable. Then the same brands against a differently worded prompt. Every mention rate stayed noise, and three of five ranks came back signal. All five brands appeared either way. What moved was the order.</p>
+              <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">A tool that only asks &ldquo;are we mentioned?&rdquo; would draw five flat lines through a real, reproducible reshuffle. 25 tests over the pure functions. Runs on a free API key, so anyone can reproduce every number for $0 rather than taking my word for it.</p>
             </div>
           </article>
         </div>
@@ -284,16 +310,21 @@
   </div>
 </div>
 <script>
-  var open=[true,false,false,false];
+  // Panel count is derived, not hardcoded, so adding a case study needs no JS change.
+  var N=document.querySelectorAll('.sign').length;
+  var open=Array.from({length:N},function(_,i){return i===0;});
   function paint(){
-    for(var i=0;i<4;i++){
-      document.getElementById('d'+i).style.display=open[i]?'block':'none';
-      document.querySelectorAll('.sign')[i].innerHTML=open[i]?'&minus;':'+';
+    var signs=document.querySelectorAll('.sign');
+    for(var i=0;i<N;i++){
+      var el=document.getElementById('d'+i);
+      if(!el) continue;
+      el.style.display=open[i]?'block':'none';
+      if(signs[i]) signs[i].innerHTML=open[i]?'&minus;':'+';
     }
     document.getElementById('allbtn').textContent=open.every(Boolean)?'Collapse all':'Expand all';
   }
   function tog(i){open[i]=!open[i];paint();}
-  function togAll(){var v=!open.every(Boolean);open=[v,v,v,v];paint();}
+  function togAll(){var v=!open.every(Boolean);open=open.map(function(){return v;});paint();}
   paint();
 </script>
 </body>
