@@ -16,9 +16,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://didintle.dev/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0e11'/%3E%3Cpath d='M10 8h6a8 8 0 0 1 0 16h-6z' fill='none' stroke='%2300b86b' stroke-width='3.2'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/archivo-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-variable-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Self-hosted fonts: no third-party requests, no visitor IP leaves this domain. Licences: /fonts/OFL-*.txt */
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/archivo-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/archivo-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/archivo-latin-600-normal.woff2) format('woff2')}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/archivo-latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-latin-variable-normal.woff2) format('woff2')}
+  @font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-latin-variable-italic.woff2) format('woff2')}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+</style>
 <style>
   html { scroll-behavior: smooth; }
   body { margin: 0; background: #0d0e11; color: #eceef2; -webkit-font-smoothing: antialiased; }
@@ -228,6 +238,7 @@
               <div>
                 <div style="font-size:19px;font-weight:500;letter-spacing:-.01em;margin-bottom:5px">AI system architecture review</div>
                 <div style="font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#8b909c;max-width:58ch">Written assessment of an existing or planned system: failure modes, cost, security surface, what to build and what not to.</div>
+                <a href="/sample-review.html" style="display:inline-block;margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">See a sample review &rarr;</a>
               </div>
               <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#00b86b;white-space:nowrap">$750</div>
             </div>
@@ -305,6 +316,7 @@
     <footer style="padding:32px 0 56px;border-top:1px solid #1e2027;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
       <span>Didintle Motshubi</span>
       <span>Gaborone, Botswana &middot; UTC+2</span>
+      <span>No cookies &middot; No tracking</span>
     </footer>
 
   </div>

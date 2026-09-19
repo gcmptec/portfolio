@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample review: a duress-alert feature | Didintle Motshubi</title>
+<meta name="description" content="A real architecture review, run on my own production feature: what a $750 review looks like.">
+<meta property="og:title" content="Sample review: a duress-alert feature">
+<meta property="og:description" content="A real architecture review, run on my own production feature: what a $750 review looks like.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://didintle.dev/sample-review.html">
+<meta property="og:image" content="https://didintle.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Didintle Motshubi: I build AI systems that survive contact with production.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://didintle.dev/sample-review.html">
+<link rel="preload" href="/fonts/archivo-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-variable-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Self-hosted fonts: no third-party requests, no visitor IP leaves this domain. Licences: /fonts/OFL-*.txt */
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/archivo-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/archivo-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/archivo-latin-600-normal.woff2) format('woff2')}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/archivo-latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-latin-variable-normal.woff2) format('woff2')}
+  @font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-latin-variable-italic.woff2) format('woff2')}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+</style>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0d0e11;color:#eceef2;font-family:Archivo,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:#00b86b;text-decoration:none} a:hover{color:#4ade9a}
+  .wrap{max-width:860px;margin:0 auto;padding:0 32px 120px}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5f6472}
+  .serif{font-family:Newsreader,serif}
+  p,li{font-family:Newsreader,serif;font-size:18px;line-height:1.6;color:#c8ccd4}
+  h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0 0 24px}
+  h2{font-size:24px;letter-spacing:-.02em;font-weight:600;margin:72px 0 20px;padding-top:32px;border-top:1px solid #1e2027}
+  h3{font-size:20px;letter-spacing:-.01em;font-weight:600;margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 8px;font-size:15px}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #1e2027;vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;font-weight:500}
+  td{color:#c8ccd4}
+  .sev{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;display:inline-block}
+  .high{background:#3a1518;color:#ff8a8a} .info{background:#16233a;color:#8ab4ff} .ok{background:#0f2a1d;color:#4ade9a}
+  .finding{background:#131519;border-left:2px solid #2a2d36;padding:24px 26px;margin:20px 0}
+  .finding.h{border-left-color:#ff6b6b} .finding.i{border-left-color:#6b9bff}
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;margin:14px 0 0}
+  .kv div:nth-child(odd){font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;padding-top:5px}
+  .kv div:nth-child(even){font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#c8ccd4}
+  .callout{margin:28px 0;padding:18px 22px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4}
+  ul{padding-left:20px}
+  @media(max-width:640px){.wrap{padding:0 16px 80px}.kv{grid-template-columns:1fr}.finding{padding:18px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<div style="border-bottom:1px solid #1e2027">
+  <div style="max-width:860px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between">
+    <a href="/" style="color:#eceef2;font-weight:600;font-size:15px">Didintle Motshubi</a>
+    <a href="/#contact" class="mono" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">Book a review</a>
+  </div>
+</div>
+<div class="wrap">
+
+  <div style="padding:88px 0 8px">
+    <div class="label" style="color:#00b86b;margin-bottom:18px">Sample architecture review</div>
+    <h1>A covert duress-alert feature, reviewed before release</h1>
+    <p style="font-size:20px;color:#a0a5b1;max-width:60ch">This is what the $750 review looks like. The system is my own: the discreet trigger tier of GCMP Security&rsquo;s emergency-alert app, which lets someone send a duress signal without an observer noticing. I reviewed it the way I review a client&rsquo;s system: after it was built and working, looking for what functional testing can&rsquo;t find.</p>
+    <p class="mono" style="font-size:13px;color:#5f6472">Condensed for publication. A client report also includes the evidence log, code references and a starter eval set.</p>
+  </div>
+
+  <h2>1. Summary</h2>
+  <p><strong style="color:#eceef2;font-weight:400">Verdict:</strong> the feature did exactly what it was designed to do, and had three ways to fail that no functional test would ever catch. One let a user jump the emergency queue, one kept sending live alerts to devices nobody controlled any more, and one showed an SOS button that silently did nothing.</p>
+  <table>
+    <tr><th>#</th><th>Finding</th><th>Severity</th><th>Status</th></tr>
+    <tr><td>F1</td><td>Priority could be self-asserted when an alert was created</td><td><span class="sev high">High</span></td><td><span class="sev ok">Fixed, verified</span></td></tr>
+    <tr><td>F2</td><td>Signed-out devices kept receiving alert notifications</td><td><span class="sev high">High</span></td><td><span class="sev ok">Fixed, verified on device</span></td></tr>
+    <tr><td>F3</td><td>Lock-screen SOS button survived sign-out and did nothing</td><td><span class="sev high">High</span></td><td><span class="sev ok">Fixed, verified on device</span></td></tr>
+    <tr><td>I1</td><td>Anyone holding the locked phone can fire a covert alert</td><td><span class="sev info">Info</span></td><td>Accepted tradeoff, documented</td></tr>
+  </table>
+
+  <h2>2. Scope and method</h2>
+  <ul>
+    <li><strong style="color:#eceef2;font-weight:400">In scope:</strong> the discreet trigger surface (quick-settings tile, opt-in lock-screen SOS, background trigger engine), the alert data model&rsquo;s priority field, and the sign-in and sign-out lifecycle around them.</li>
+    <li><strong style="color:#eceef2;font-weight:400">Method:</strong> static read of the native trigger code, backend access rules and push-notification lifecycle; direct writes against the database emulator bypassing the app; sign-in and sign-out sequences on a physical device.</li>
+    <li><strong style="color:#eceef2;font-weight:400">Not checked:</strong> the classifier, the dispatcher console, load, and infrastructure outside the repository.</li>
+  </ul>
+
+  <h2>3. Findings</h2>
+
+  <div class="finding h">
+    <h3>F1. Priority could be self-asserted when an alert was created</h3>
+    <span class="sev high">High</span> <span class="label" style="margin-left:10px">Permission surface</span>
+    <div class="kv">
+      <div>What happened</div><div>The backend accepted any alert whose priority flag was a boolean. Nothing tied <em>priority</em> to the covert trigger that is supposed to set it.</div>
+      <div>Scenario</div><div>A user writing directly to the backend, skipping the app, tags every ordinary alert as priority duress. They jump the queue ahead of real duress alerts, the priority badge dispatchers are being trained to trust stops meaning anything, and the paid tier is bypassed.</div>
+      <div>Fix</div><div>Restrict the trigger type to the two values the app actually sends, and allow priority only when the trigger is the covert one. Priority was already immutable after creation.</div>
+      <div>Verified by</div><div>A new emulator-backed test harness, eight cases: legitimate manual and covert alerts accepted; spoofed priority, unknown trigger type, wrong data type, spoofed user and injected classifier fields all rejected.</div>
+    </div>
+  </div>
+
+  <div class="finding h">
+    <h3>F2. Signed-out devices kept receiving alert notifications</h3>
+    <span class="sev high">High</span> <span class="label" style="margin-left:10px">Session lifecycle</span>
+    <div class="kv">
+      <div>What happened</div><div>Signing out never removed the device&rsquo;s push token from the account. Token cleanup only ran when the push service reported a token as invalid, and a signed-out app&rsquo;s token is still valid.</div>
+      <div>Scenario</div><div>A returned tablet or a departed employee&rsquo;s phone keeps receiving full emergency alerts, indefinitely, for an organisation that no longer controls it.</div>
+      <div>Fix</div><div>On sign-out: a best-effort server call removes this device&rsquo;s token only, then the token is invalidated locally so it dies even if the call failed. Sign-out is never blocked by network state.</div>
+      <div>Verified by</div><div>Physical device: sign-out removed exactly that device&rsquo;s token, and an injected assignment afterwards produced no notification.</div>
+    </div>
+  </div>
+
+  <div class="finding h">
+    <h3>F3. Lock-screen SOS button survived sign-out and did nothing</h3>
+    <span class="sev high">High</span> <span class="label" style="margin-left:10px">Failure handling</span>
+    <div class="kv">
+      <div>What happened</div><div>Found while verifying F2. The opt-in lock-screen SOS notification stayed visible after sign-out, and the app re-showed it on every launch. Pressing it created nothing, because there was no signed-in user.</div>
+      <div>Why it&rsquo;s High</div><div>From a security view this fails safe. From a safety view it&rsquo;s the worst outcome: a live-looking SOS button that does nothing, discovered in an emergency. No button is better than a dead one.</div>
+      <div>Fix</div><div>Tie the button&rsquo;s visibility to sign-in state at both layers: hidden on sign-out, restored on sign-in, without touching the user&rsquo;s opt-in preference.</div>
+      <div>Verified by</div><div>Release build on a physical device, launched signed-out: no SOS button, nothing resurrected.</div>
+    </div>
+  </div>
+
+  <div class="finding i">
+    <h3>I1. Anyone holding the locked phone can fire a covert alert</h3>
+    <span class="sev info">Info</span> <span class="label" style="margin-left:10px">Design tradeoff</span>
+    <div class="kv">
+      <div>Note</div><div>That is the point of a lock-screen panic button, and it&rsquo;s opt-in. But the organisations deploying it need to know, so it goes in partner documentation rather than staying implicit in the code.</div>
+    </div>
+  </div>
+
+  <h2>4. Checked and sound</h2>
+  <ul>
+    <li>The native trigger components can&rsquo;t be invoked by other apps; the one exposed entry point is guarded by a system-only permission.</li>
+    <li>No data from the triggering intent flows into the alert itself.</li>
+    <li>The background trigger binds to the real signed-in session and fails safe when there isn&rsquo;t one.</li>
+    <li>The operating system still enforces the microphone permission; nothing in the fast path skips it.</li>
+  </ul>
+  <p style="color:#a0a5b1">A good review says what it checked and found nothing. That tells you where not to spend time.</p>
+
+  <h2>5. What to build next, and what to skip</h2>
+  <p><strong style="color:#eceef2;font-weight:400">Skip for now: full paid-tier enforcement on alert creation.</strong> The obvious next step after F1 is to reject covert alerts from users who haven&rsquo;t paid for the tier. Don&rsquo;t. A rule like that would reject a real covert SOS if billing data were wrong or late, and life-safety outranks revenue protection. Revisit when the tier is actually sold separately, and stamp priority on the server from the entitlement rather than blocking the write.</p>
+  <div class="callout">None of these were found by testing whether the feature worked. It worked. They were found by asking what happens around it: who else can write, what happens on sign-out, what the user sees when the system can&rsquo;t act.</div>
+
+  <h2>Want this for your system?</h2>
+  <p>Fixed price, $750, one week, written. Failure modes, eval coverage, permission surface, what to build next and what to skip. <a href="/#contact">Get in touch</a>.</p>
+
+  <footer style="margin-top:88px;padding:32px 0 0;border-top:1px solid #1e2027;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <span><a href="/" style="color:#5f6472">Didintle Motshubi</a></span>
+    <span>Gaborone, Botswana &middot; UTC+2</span>
+    <span>No cookies &middot; No tracking</span>
+  </footer>
+
+</div>
+</body>
+</html>
