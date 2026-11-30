@@ -78,7 +78,7 @@
         <h1 style="font-family:Archivo,sans-serif;font-size:clamp(38px,5.2vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:0 0 32px;max-width:20ch;text-wrap:pretty">I build AI systems that survive contact with production.</h1>
         <div style="display:grid;gap:18px;max-width:62ch;font-family:Newsreader,serif;font-size:19px;line-height:1.6;color:#a0a5b1">
           <p style="margin:0">Most &ldquo;AI agent&rdquo; work is a demo that runs once on a happy path. I build the other thing: <strong style="color:#eceef2;font-weight:400">error handling, failure modes, observability, and honest behaviour when the model is wrong.</strong></p>
-          <p style="margin:0">I&rsquo;m the technical founder of GCMP Security, where I took a machine learning system from notebook to live and on-device, classifying emergency signals in seconds, in a context where being wrong has consequences.</p>
+          <p style="margin:0">I&rsquo;m the technical founder of <a href="https://gcmp.tech" target="_blank" rel="noopener">GCMP Security</a>, where I took a machine learning system from notebook to live and on-device, classifying emergency signals in seconds, in a context where being wrong has consequences.</p>
         </div>
         <div style="margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">
           <a href="#contact" style="padding:14px 24px;background:#00b86b;color:#07160e;font-weight:500">Start a conversation</a>
@@ -100,7 +100,7 @@
               <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#00b86b;padding-top:6px">01</div>
               <div>
                 <h3 style="font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 6px">Real-time ML classification, mobile to dispatcher</h3>
-                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;margin-bottom:16px">GCMP Security (Pty) Ltd &middot; Production</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;margin-bottom:16px">GCMP Security (Pty) Ltd &middot; Production &middot; <a href="https://gcmp.tech/demo" target="_blank" rel="noopener" style="color:#5f6472;border-bottom:1px solid #2a2d36">Live demo</a></div>
                 <p style="margin:0;font-family:Newsreader,serif;font-size:18px;line-height:1.6;color:#c8ccd4;max-width:64ch">A user presses a panic button and help has to be routed correctly, immediately. The hard part isn&rsquo;t the button. It&rsquo;s that the person pressing it often can&rsquo;t explain what&rsquo;s happening, so the system has to work it out and route it before anyone speaks to them.</p>
               </div>
               <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#5f6472;text-align:right;padding-top:4px" class="sign">&minus;</div>
@@ -120,7 +120,7 @@
                 <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">GPS accuracy gating.</strong> Early builds rendered every location fix, producing a marker that wandered when accuracy was poor and destroyed operator trust in the map. Fixed by rejecting low-confidence fixes rather than displaying them. A UI-looking bug that was actually a data-quality decision.</li>
                 <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Serverless because load is spiky.</strong> Emergencies don&rsquo;t arrive on a schedule.</li>
               </ul>
-              <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Verified end-to-end on physical devices in release builds, not simulator. 29 automated tests covering the flow. Running live.</p>
+              <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Verified end-to-end on physical devices in release builds, not simulator. Over 150 automated tests across the app and its security rules. Running live.</p>
             </div>
           </article>
 
@@ -189,7 +189,7 @@
             </div>
             <div style="display:none;padding:28px 0 0 60px" id="d3">
               <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">What I did</h4>
-              <p style="margin:0 0 28px;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#a0a5b1;max-width:64ch">Migrated two runtime major versions and one framework major version on a live system with real users. Deployed with no incident, then smoke-tested the critical path specifically.</p>
+              <p style="margin:0 0 28px;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#a0a5b1;max-width:64ch">Migrated Node.js 20 to 22 and firebase-functions v4 to v6 on a live production system. Deployed with no incident, then smoke-tested the critical path specifically.</p>
               <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">Decisions worth naming</h4>
               <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
                 <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Done well ahead of the deadline, not against it.</strong> Migrating under time pressure on a safety-critical system is how you ship a regression.</li>
