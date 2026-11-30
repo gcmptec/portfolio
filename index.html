@@ -200,7 +200,7 @@
             </div>
           </article>
 
-          <article style="border-top:1px solid #1e2027;border-bottom:1px solid #1e2027;padding:32px 0">
+          <article style="border-top:1px solid #1e2027;padding:32px 0">
             <div onclick="tog(4)" style="cursor:pointer;display:grid;grid-template-columns:40px 1fr 24px;gap:20px;align-items:start">
               <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#00b86b;padding-top:6px">05</div>
               <div>
@@ -223,6 +223,35 @@
               <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">What the data showed</h4>
               <p style="margin:0 0 28px;font-family:Newsreader,serif;font-size:17px;line-height:1.6;color:#a0a5b1;max-width:64ch">Two batches of 30 runs, same prompt, two minutes apart: ten verdicts, ten noise. Correct, and unremarkable. Then the same brands against a differently worded prompt. Every mention rate stayed noise, and three of five ranks came back signal. All five brands appeared either way. What moved was the order.</p>
               <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">A tool that only asks &ldquo;are we mentioned?&rdquo; would draw five flat lines through a real, reproducible reshuffle. 25 tests over the pure functions. Runs on a free API key, so anyone can reproduce every number for $0 rather than taking my word for it.</p>
+            </div>
+          </article>
+
+          <article style="border-top:1px solid #1e2027;border-bottom:1px solid #1e2027;padding:32px 0">
+            <div onclick="tog(5)" style="cursor:pointer;display:grid;grid-template-columns:40px 1fr 24px;gap:20px;align-items:start">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#00b86b;padding-top:6px">06</div>
+              <div>
+                <h3 style="font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 6px">Ground truth for a model in the field</h3>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5f6472;margin-bottom:16px">GCMP Security (Pty) Ltd &middot; Evaluation</div>
+                <p style="margin:0;font-family:Newsreader,serif;font-size:18px;line-height:1.6;color:#c8ccd4;max-width:64ch">A classifier&rsquo;s score on a test set says little about whether it&rsquo;s right in the field. For an emergency, the only real label is what the responder found on arrival, and that label is lost unless the system makes recording it unavoidable.</p>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#5f6472;text-align:right;padding-top:4px" class="sign">+</div>
+            </div>
+            <div style="display:none;padding:28px 0 0 60px" id="d5">
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">What I built</h4>
+              <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
+                <li style="padding-left:20px;border-left:1px solid #22242b">A four-tap outcome record for the responder. An alert cannot be closed without one, enforced in the backend rules, not just the app</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b">Outcomes are immutable once written. A label that can be edited later is a label you can&rsquo;t trust</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b">Server timestamps on every status change, plus the phone&rsquo;s own clock, so steps taken offline keep their true times</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b">Every alert tagged with the model version that classified it, so a retrain never rewrites history</li>
+              </ul>
+              <h4 style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5f6472;font-weight:500;margin:0 0 14px">Decisions worth naming</h4>
+              <ul style="list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:64ch;font-family:Newsreader,serif;font-size:17px;line-height:1.55;color:#a0a5b1">
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">The responder never sees the prediction before answering.</strong> Someone shown &ldquo;medical&rdquo; is more likely to record medical. Showing it would let the model grade itself. It&rsquo;s revealed after submit, not before.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Required, not optional.</strong> An optional field gets filled in on the easy cases and skipped on the hard ones, which biases the labels toward exactly the cases the model already gets right.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Timestamps can&rsquo;t be reconstructed.</strong> Time to dispatch is the number a security company actually cares about, and if it isn&rsquo;t captured at the moment it happens, it&rsquo;s gone.</li>
+                <li style="padding-left:20px;border-left:1px solid #22242b"><strong style="color:#eceef2;font-weight:400">Honest about small samples.</strong> At twenty incidents and around 80% accuracy, the 95% interval is roughly &plusmn;18 points. Early data is used for what it can support, timing and dispatch, and accuracy claims wait for volume.</li>
+              </ul>
+              <p style="margin:0;padding:16px 20px;background:#131519;border-left:2px solid #00b86b;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#c8ccd4;max-width:64ch">Verified end-to-end online and offline on a physical device. The same question applies to any LLM feature: if you can&rsquo;t say how you&rsquo;d find out the model was wrong, you don&rsquo;t have an eval, you have a demo.</p>
             </div>
           </article>
         </div>
